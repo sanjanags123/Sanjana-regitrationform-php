@@ -1,0 +1,328 @@
+/* ===================================================
+   css/style.css - Shared Stylesheet
+   Used by both index.html and submit.php
+   =================================================== */
+
+/* 1. Reset and Theme Colors */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --border: #cbd5e1;
+  --error: #dc2626;
+  --error-bg: #fee2e2;
+  --success: #166534;
+  --success-bg: #dcfce7;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 92%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+main {
+  flex: 1;
+  padding: 1.5rem 0;
+}
+
+/* 2. Header and Footer */
+.site-header {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.header-tag {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.site-footer {
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 0.9rem 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* 3. Card Container & Headings */
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.6rem;
+}
+
+h1 {
+  font-size: 1.55rem;
+  margin-bottom: 0.3rem;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.muted {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* 4. Form Layout & Inputs */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group > label,
+.field-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  font-size: 0.95rem;
+}
+
+.req {
+  color: var(--error);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background-color: #ffffff;
+  color: var(--text);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+
+/* Highlight invalid inputs */
+input.input-error,
+select.input-error,
+textarea.input-error {
+  border-color: var(--error);
+}
+
+/* Radio & Checkbox groups */
+.inline-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  padding: 0.25rem 0;
+}
+
+.option-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.terms-item {
+  font-weight: 500;
+}
+
+/* Inline validation error message under each field */
+.error-msg {
+  display: block;
+  color: var(--error);
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+  min-height: 1.05rem;
+}
+
+/* 5. Buttons */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  background-color: var(--accent);
+  color: #ffffff;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--accent);
+}
+
+.btn-outline:hover {
+  background-color: #dbeafe;
+}
+
+/* 6. submit.php Status Headings & Summary Table */
+.status-heading {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  margin-bottom: 0.6rem;
+}
+
+.success-heading {
+  background-color: var(--success-bg);
+  color: var(--success);
+}
+
+.error-heading {
+  background-color: var(--error-bg);
+  color: var(--error);
+}
+
+.error-list {
+  padding-left: 1.3rem;
+  color: var(--error);
+  margin-bottom: 1rem;
+}
+
+.error-list li {
+  margin-bottom: 0.35rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+
+.summary-table th,
+.summary-table td {
+  border: 1px solid var(--border);
+  padding: 0.7rem 0.85rem;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.summary-table th {
+  width: 34%;
+  background-color: #eff6ff;
+  color: #1e3a8a;
+}
+
+/* 7. Responsive Layout (Mobile) */
+@media (max-width: 600px) {
+  .card {
+    padding: 1.15rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  h1 {
+    font-size: 1.3rem;
+  }
+
+  .summary-table th {
+    width: 42%;
+  }
+}
+
+/* 8. Print Styles (for Print button on submit.php) */
+@media print {
+  .site-header,
+  .site-footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .card {
+    border: none;
+    padding: 0;
+  }
+
+  .summary-table th,
+  .summary-table td {
+    border: 1px solid #333333;
+  }
+
+  .summary-table th {
+    background: #f0f0f0;
+    color: #000000;
+  }
+}
